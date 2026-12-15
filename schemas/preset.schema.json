@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ImageDelivery preset v1", "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "id", "input_formats", "resize", "encoding", "naming"],
+  "properties": {
+    "schema_version": {"const": 1}, "id": {"type": "string", "minLength": 1},
+    "input_formats": {"type": "array", "minItems": 1, "items": {"enum": ["jpeg", "png", "webp"]}},
+    "resize": {
+      "type": "object", "additionalProperties": false,
+      "required": ["width", "height", "mode", "allow_upscale", "background"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1},
+        "mode": {"enum": ["fit", "pad", "crop"]}, "allow_upscale": {"type": "boolean"},
+        "background": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+      }
+    },
+    "encoding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["format", "quality", "min_quality", "max_bytes"],
+      "properties": {
+        "format": {"enum": ["jpeg", "png", "webp"]},
+        "quality": {"type": "integer", "minimum": 1, "maximum": 100},
+        "min_quality": {"type": "integer", "minimum": 1, "maximum": 100},
+        "max_bytes": {"type": ["integer", "null"], "minimum": 1}
+      }
+    },
+    "naming": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "sequence_start", "sequence_digits"],
+      "properties": {
+        "mode": {"enum": ["original", "sku"]},
+        "sequence_start": {"type": "integer", "minimum": 0},
+        "sequence_digits": {"type": "integer", "minimum": 1, "maximum": 9}
+      }
+    }
+  }
+}

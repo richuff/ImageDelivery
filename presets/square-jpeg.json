@@ -1,0 +1,1 @@
+{"schema_version":1,"id":"square-jpeg","input_formats":["jpeg","png","webp"],"resize":{"width":1200,"height":1200,"mode":"pad","allow_upscale":false,"background":"#FFFFFF"},"encoding":{"format":"jpeg","quality":85,"min_quality":60,"max_bytes":512000},"naming":{"mode":"sku","sequence_start":1,"sequence_digits":2}}

@@ -1,0 +1,1 @@
+{"schema_version":1,"id":"web-webp","input_formats":["jpeg","png","webp"],"resize":{"width":1600,"height":1600,"mode":"fit","allow_upscale":false,"background":"#FFFFFF"},"encoding":{"format":"webp","quality":85,"min_quality":60,"max_bytes":512000},"naming":{"mode":"original","sequence_start":1,"sequence_digits":2}}
